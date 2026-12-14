@@ -38,12 +38,14 @@ describe('AddHarvestComponent', () => {
 
   it('creates the component', async () => {
     const fixture = TestBed.createComponent(AddHarvestComponent);
+    fixture.detectChanges();
     await fixture.whenStable();
     expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('loads grouped hives on init', async () => {
     const fixture = TestBed.createComponent(AddHarvestComponent);
+    fixture.detectChanges();
     await fixture.whenStable();
     expect(mockDataService.getGroupedHives).toHaveBeenCalled();
   });
