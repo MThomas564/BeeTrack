@@ -2,7 +2,7 @@
   <div class="fluid formgrid grid">
     <div class="field col-12 md:col-6">
       <label for="collectedDate">Collected Date</label>
-      <p-datepicker formControlName="collectedDate" />
+      <p-datepicker inputId="collectedDate" formControlName="collectedDate" />
       @if (harvestForm.controls['collectedDate'].invalid && harvestForm.controls['collectedDate'].touched) {
         <div
           class="p-error">
@@ -12,7 +12,7 @@
     </div>
     <div class="field col-12 md:col-6">
       <label for="notes">Notes</label>
-      <textarea rows="5" cols="30" class="p-textarea w-full" formControlName="notes"></textarea>
+      <textarea id="notes" rows="5" cols="30" class="p-textarea w-full" formControlName="notes"></textarea>
     </div>
     <div class="field col-12 md:col-6">
       <label for="frameCount">Number of Frames</label>
@@ -24,7 +24,7 @@
     </div>
     <div class="field col-12 md:col-6">
       <label for="jarDate">Jar Date</label>
-      <p-datepicker formControlName="jarDate" />
+      <p-datepicker inputId="jarDate" formControlName="jarDate" />
     </div>
     <div class="field col-12 md:col-6">
       <label for="jars">Jars</label>

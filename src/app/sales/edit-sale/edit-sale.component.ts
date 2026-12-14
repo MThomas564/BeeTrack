@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { DataService } from 'src/app/services/data/data.service';
 import { JarSale } from 'src/shared/jarSale';
@@ -17,8 +17,8 @@ export class EditSaleComponent implements OnInit {
   fb:FormBuilder = new FormBuilder();
 
   saleForm = this.fb.group({
-    dateOfSale: [new Date()],
-    numberOfJars: [0],
+    dateOfSale: [new Date(), Validators.required],
+    numberOfJars: [0, [Validators.required, Validators.min(1)]],
     notes:['']
   })
 
