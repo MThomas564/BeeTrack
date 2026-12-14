@@ -62,8 +62,6 @@ describe('AddInspectionComponent', () => {
   });
 
   it('scrolls to bottom of page after addHiveNote is called', async () => {
-    jest.useFakeTimers();
-
     const scrollElement = document.scrollingElement ?? document.documentElement
     Object.defineProperty(scrollElement, 'scrollTo', {
       value: jest.fn(),
@@ -75,6 +73,7 @@ describe('AddInspectionComponent', () => {
     try {
       const fixture = await createComponent();
       scrollToSpy.mockClear();
+      jest.useFakeTimers();
 
       fixture.componentInstance.addHiveNote();
       jest.runOnlyPendingTimers();

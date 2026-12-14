@@ -24,12 +24,14 @@ describe('InspectionsComponent', () => {
 
   it('creates the component', async () => {
     const fixture = TestBed.createComponent(InspectionsComponent);
+    fixture.detectChanges();
     await fixture.whenStable();
     expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('loads inspections on init', async () => {
     const fixture = TestBed.createComponent(InspectionsComponent);
+    fixture.detectChanges();
     await fixture.whenStable();
     expect(mockDataService.getInspections).toHaveBeenCalled();
   });

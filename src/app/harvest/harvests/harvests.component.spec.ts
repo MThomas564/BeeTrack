@@ -24,12 +24,14 @@ describe('HarvestsComponent', () => {
 
   it('creates the component', async () => {
     const fixture = TestBed.createComponent(HarvestsComponent);
+    fixture.detectChanges();
     await fixture.whenStable();
     expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('loads harvests on init', async () => {
     const fixture = TestBed.createComponent(HarvestsComponent);
+    fixture.detectChanges();
     await fixture.whenStable();
     expect(mockDataService.getHarvests).toHaveBeenCalled();
   });
