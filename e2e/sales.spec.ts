@@ -42,8 +42,9 @@ test.describe('Add sale', () => {
     await expect(page.getByRole('button', { name: 'Submit' })).toBeDisabled();
   });
 
-  test('shows validation error when date is touched and left empty', async ({ page }) => {
-    await page.getByLabel('Sale Date').click();
+  test('shows validation error when date is cleared', async ({ page }) => {
+    // The date defaults to today, so clear it before leaving the field
+    await page.getByLabel('Sale Date').clear();
     await page.getByLabel('Number of Jars').click();
     await expect(page.getByText('Date of Sale is required.')).toBeVisible();
   });

@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Validators } from 'remult';
 import { DataService } from 'src/app/services/data/data.service';
 import { JarSale } from 'src/shared/jarSale';
 
@@ -16,8 +15,8 @@ private _router: Router = inject(Router)
 fb: FormBuilder = new FormBuilder();
 
 saleForm = this.fb.group({
-  dateOfSale: [new Date()],
-  numberOfJars: [0],
+  dateOfSale: [new Date(), Validators.required],
+  numberOfJars: [0, [Validators.required, Validators.min(1)]],
   notes:['']
 })
 
